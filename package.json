@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Prime Holidays travel quotation workspace",
   "dependencies": {
-    "@vercel/blob": "2.9.0"
+    "@vercel/blob": "2.9.0",
+    "@neondatabase/serverless": "1.2.2"
   }
 }
+
