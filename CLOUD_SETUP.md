@@ -5,7 +5,7 @@ This branch is the cloud-preparation preview for the `pkkhetpal/TripQuote` repos
 ## Current connections
 
 - **Pixabay search:** The API route reads `PIXABAY_API_KEY` on the server. The key is not stored in the page or browser storage.
-- **Selected photo storage:** The app copies a chosen Pixabay image into Vercel Blob using `BLOB_READ_WRITE_TOKEN`. Search can work without Blob, but selected photos cannot be saved by the cloud app until Blob is configured.
+- **Selected photo storage:** Chosen Pixabay photos and manual image uploads are saved to Vercel Blob using `BLOB_READ_WRITE_TOKEN`. Search can work without Blob, but cloud photo storage needs this token. If it is missing, a manual upload stays in the current browser only.
 - **Cloud data:** Quotes, quote revisions, clients, Data Bank records, vouchers, and agency settings are still stored in browser local storage. A `DATABASE_URL` by itself does not migrate or sync that information. Neon persistence and access control still need implementation before client records are stored in the cloud.
 
 ## Where to add secrets
