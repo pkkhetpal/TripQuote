@@ -42,15 +42,17 @@ Before saving, TripQuote should flag a likely duplicate so the agent can reuse o
 
 Booking vouchers are a separate workflow from quotations. An agent can start a voucher independently or fetch relevant details from a quote. Each service gets its own customer-facing PDF design, such as a hotel voucher, tour voucher, or transfer voucher. The workflow is kept focused on the details needed to issue the voucher.
 
-## Cloud and API setup
+## Cloud status
 
-For a cloud deployment:
-
-- Store quotations, clients, Data Bank entries, revisions, and vouchers in persistent cloud storage.
-- Keep API credentials on the server, never in browser storage or public source files.
-- Provide an **API & Integrations** area in Settings for connection status and safe configuration guidance.
-- Preserve the local development workflow while moving production data and image-search requests to cloud services.
+- Pixabay searches use a server route, so the API key stays out of the browser.
+- Saving selected photos requires Vercel Blob storage.
+- Quotes, clients, revisions, Data Bank records, vouchers, and agency settings still save in the browser. Neon persistence and app access control are not active yet.
+- The initial searchable Neon schema is drafted in `db/schema.sql`; apply it only to the new TripQuote database after server-side access control is ready.
+- Settings includes a local data backup export and merge restore for the move to cloud storage.
+- See [`CLOUD_SETUP.md`](CLOUD_SETUP.md) for the current setup and remaining cloud steps.
 
 ## Project status
 
-This README records the agreed product direction. Confirm which features are implemented in the current source before treating the application as production-ready.
+TripQuote remains a prototype until cloud persistence and access control are implemented. Use sample information in the cloud preview and do not treat a configured connection string as proof that customer data is being saved remotely.
+
+
