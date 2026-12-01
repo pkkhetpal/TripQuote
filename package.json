@@ -1,0 +1,10 @@
+{
+  "name": "tripquote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prime Holidays travel quotation workspace",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}
