@@ -42,7 +42,7 @@
     pages.push(`<section class="page cover">
       <div class="top">${logo}<div class="eyebrow">${esc(quoteNumber)}</div></div>
       <div class="arch ph" style="${esc(heroStyle)}"></div>
-      <div class="title"><div class="script">Your journey to</div><h1>${esc(destination.split(",")[0])}</h1><div class="eyebrow" style="margin-top:2mm">Prepared for ${esc(recipient)}</div></div>
+      <div class="title"><div class="script">Your journey to</div><h1>${esc(destination.split(",")[0])}</h1>${c.title ? `<div class="cover-subtitle">${esc(c.title)}</div>` : ""}<div class="eyebrow" style="margin-top:2mm">Prepared for ${esc(recipient)}</div></div>
       <div class="meta">
         <div><b>Dates</b><span>${esc(dateRange)}</span></div>
         <div><b>Duration</b><span>${durationNights} Nights / ${durationDays} Days</span></div>
