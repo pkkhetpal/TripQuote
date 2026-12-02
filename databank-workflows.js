@@ -17,48 +17,73 @@
     const host = document.querySelector("#dataBankList");
     if (!host) return;
     refreshBankCountryOptions();
-    const q = bankNorm(document.querySelector("#dataBankSearch").value);
+    const query = bankNorm(document.querySelector("#dataBankSearch").value);
     const selectedCountry = document.querySelector("#dataBankCountry").value;
     const selectedType = document.querySelector("#dataBankType").value;
-    const list = bankRecords.filter((row) => (!selectedCountry || row.country === selectedCountry)
+    const rows = bankRecords.filter((row) => (!selectedCountry || row.country === selectedCountry)
       && (!selectedType || row.type === selectedType)
-      && (!q || bankNorm([row.name, row.city, row.country, row.description, row.inclusions].join(" ")).includes(q)));
-    const countries = [...new Set(list.map((row) => row.country).filter(Boolean))].sort();
-    document.querySelector("#dataBankFolders").innerHTML = countries.length
-      ? `<div class="bank-folders">${countries.map((country) => `<button class="mini" type="button" data-country="${escapeHtml(country)}" onclick="selectBankCountryByName(this.dataset.country)">▱ ${escapeHtml(country)} <small>· ${list.filter((row) => row.country === country).length} items</small></button>`).join("")}</div>`
-      : '<p class="empty-note">Your country folders will appear here as you save quote details.</p>';
+      && (!query || bankNorm([row.name, row.city, row.country, row.description, row.inclusions].join(" ")).includes(query)));
+    const countries = [...new Set(rows.map((row) => row.country).filter(Boolean))].sort();
+    document.querySelector("#dataBankFolders").replaceChildren();
+    const count = document.querySelector("#dataBankCount");
+    if (count) count.textContent = `${rows.length} ${rows.length === 1 ? "entry" : "entries"}`;
 
-    const targets = bankImageTargetOptions();
-    const card = (row) => {
+    const renderCard = (row) => {
       const isImage = row.type === "image";
       const photo = row.photo
         ? `<img src="${escapeHtml(row.photo)}" alt="${escapeHtml(row.name)}">`
-        : `<div class="db-image-empty">${row.type === "hotel" ? "⌂" : row.type === "tour" ? "✦" : "▧"}</div>`;
-      const action = isImage
-        ? `<select aria-label="Where to use ${escapeHtml(row.name)}" id="bankPhotoTarget-${escapeHtml(row.id)}">${targets.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join("")}</select><button class="btn soft" type="button" data-id="${escapeHtml(row.id)}" onclick="useBankImageFromBank(this.dataset.id)">${dataBankImageTarget.startsWith("hotel:") ? "Use for selected hotel" : dataBankImageTarget.startsWith("day:") ? "Use for selected day" : "Use photo"}</button>`
-        : `<button class="btn soft" type="button" data-id="${escapeHtml(row.id)}" onclick="useBankRecord(this.dataset.id)">${row.type === "hotel" ? "Add hotel to quote" : "Add tour to itinerary"}</button>`;
-      return `<article class="db-record">${photo}<div class="db-record-body"><span class="tag">${escapeHtml(kindLabel(row.type))}</span><b>${escapeHtml(row.name)}</b><small>${escapeHtml([row.city, row.country].filter(Boolean).join(" · "))}</small>${row.description ? `<p>${escapeHtml(row.description)}</p>` : ""}${row.inclusions ? `<p>${escapeHtml(row.inclusions)}</p>` : ""}${row.defaultPrice ? `<small>Default price · ${money(row.defaultPrice)}</small>` : ""}${sourceMarkup(row.photoCredit, row.photoSource)}<div class="db-actions">${action}<button class="mini" type="button" data-id="${escapeHtml(row.id)}" onclick="removeBankRecord(this.dataset.id)">Remove</button></div></div></article>`;
+        : `<div class="db-image-empty" aria-hidden="true">${row.type === "hotel" ? "⌂" : row.type === "tour" ? "✦" : "▧"}</div>`;
+      const applyAction = isImage && dataBankImageTarget
+        ? `<button class="btn soft" type="button" data-id="${escapeHtml(row.id)}" onclick="useBankImageFromBank(this.dataset.id)">${dataBankImageTarget.startsWith("hotel:") ? "Use for selected hotel" : dataBankImageTarget.startsWith("day:") ? "Use for selected day" : "Use for destination cover"}</button>`
+        : "";
+      const location = [row.city, row.country].filter(Boolean).join(" · ");
+      return `<article class="db-record">${photo}<div class="db-record-body"><div class="db-record-copy"><span class="tag">${escapeHtml(kindLabel(row.type))}</span><b>${escapeHtml(row.name)}</b>${location ? `<small>${escapeHtml(location)}</small>` : ""}${row.description ? `<p>${escapeHtml(row.description)}</p>` : ""}${row.inclusions ? `<p>${escapeHtml(row.inclusions)}</p>` : ""}${row.defaultPrice ? `<small>Default price · ${money(row.defaultPrice)}</small>` : ""}${sourceMarkup(row.photoCredit, row.photoSource)}</div><div class="db-actions">${applyAction}<button class="mini" type="button" data-id="${escapeHtml(row.id)}" onclick="editBankRecord(this.dataset.id)">Edit</button><button class="mini remove" type="button" data-id="${escapeHtml(row.id)}" onclick="removeBankRecord(this.dataset.id)">Remove</button></div></div></article>`;
     };
-    const types = ["hotel", "tour", "image"].filter((type) => !selectedType || selectedType === type);
+
+    const typeOrder = ["hotel", "tour", "image"].filter((type) => !selectedType || selectedType === type);
     host.innerHTML = countries.length ? countries.map((country) => {
-      const countryRows = list.filter((row) => row.country === country);
-      return `<section class="db-country-group"><h3>${escapeHtml(country)}</h3>${types.map((type) => {
+      const countryRows = rows.filter((row) => row.country === country);
+      return `<section class="db-country-group"><h3>${escapeHtml(country)}</h3>${typeOrder.map((type) => {
         const typedRows = countryRows.filter((row) => row.type === type);
         if (!typedRows.length) return "";
-        const cities = [...new Set(typedRows.map((row) => row.city || (type === "image" ? "Country images" : "Unassigned city")))].sort();
-        return `<section class="db-type-group"><h4>${escapeHtml(kindLabel(type))}</h4>${cities.map((city) => `<details class="db-city-group" open><summary>${escapeHtml(city)} <small>· ${typedRows.filter((row) => (row.city || (type === "image" ? "Country images" : "Unassigned city")) === city).length}</small></summary><div class="data-bank-grid">${typedRows.filter((row) => (row.city || (type === "image" ? "Country images" : "Unassigned city")) === city).map(card).join("")}</div></details>`).join("")}`;
+        const cityOf = (row) => row.city || (type === "image" ? "Country-wide" : "Unassigned city");
+        const cities = [...new Set(typedRows.map(cityOf))].sort();
+        return `<section class="db-type-group"><h4>${escapeHtml(kindLabel(type))}</h4>${cities.map((city) => `<div class="db-city-group"><h5>${escapeHtml(city)}</h5><div class="data-bank-grid">${typedRows.filter((row) => cityOf(row) === city).map(renderCard).join("")}</div></div>`).join("")}</section>`;
       }).join("")}</section>`;
     }).join("") : '<p class="empty-note">No matching Data Bank entries.</p>';
-    if (dataBankImageTarget) document.querySelectorAll('[id^="bankPhotoTarget-"]').forEach((select) => {
-      if ([...select.options].some((option) => option.value === dataBankImageTarget)) select.value = dataBankImageTarget;
-    });
   };
 
-  window.selectBankCountryByName = function selectBankCountryByName(country) {
-    document.querySelector("#dataBankCountry").value = country;
+  window.editBankRecord = function editBankRecord(id) {
+    const index = bankRecords.findIndex((row) => row.id === id);
+    if (index < 0) return;
+    const current = bankRecords[index];
+    const updated = { ...current };
+    const fields = [
+      ["country", "Country", current.country],
+      ["city", "City (leave blank for country-wide)", current.city || ""],
+      ["name", "Name", current.name],
+      ["description", "Description", current.description || ""],
+      ["inclusions", "Inclusions or notes", current.inclusions || ""],
+    ];
+    if (current.type !== "image") fields.push(["defaultPrice", "Default price", String(current.defaultPrice || 0)]);
+    if (current.type === "image") {
+      fields.push(["photoCredit", "Photo credit", current.photoCredit || ""]);
+      fields.push(["photoSource", "Photo source URL", current.photoSource || ""]);
+    }
+    for (const [key, label, value] of fields) {
+      const next = prompt(label, value);
+      if (next === null) return;
+      updated[key] = key === "defaultPrice" ? Number(next) || 0 : next.trim();
+    }
+    if (!updated.country || !updated.name) { toast("Country and name are required."); return; }
+    const duplicate = bankRecords.some((row) => row.id !== id && row.type === updated.type
+      && [row.country, row.city, row.name].every((part, i) => bankNorm(part) === bankNorm([updated.country, updated.city, updated.name][i])));
+    if (duplicate) { toast("That entry already exists in this country and city."); return; }
+    bankRecords[index] = updated;
+    localStorage.setItem("tripquoteDataBank", JSON.stringify(bankRecords));
     renderDataBank();
+    toast("Data Bank entry updated.");
   };
-
   window.uploadCountryPhoto = async function uploadCountryPhoto(event) {
     const input = event.target;
     const file = input.files?.[0];
@@ -242,3 +267,4 @@
     });
   };
 })();
+
