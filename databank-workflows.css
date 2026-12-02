@@ -6,7 +6,15 @@
 .db-city-group>summary{cursor:pointer;font-size:12px;font-weight:750;color:#344c53}
 .db-city-group>summary small{font-weight:500;color:var(--muted)}
 .db-city-group .data-bank-grid{margin:9px 0 2px}
-.db-record>img,.db-record>.db-image-empty{width:84px;height:70px;object-fit:cover;flex:none;border-radius:7px}
+.data-bank-grid .db-record{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:stretch;min-width:0}
+.data-bank-grid .db-record>img,.data-bank-grid .db-record>.db-image-empty{width:84px;height:100%;min-height:84px;max-height:132px;object-fit:cover;border-radius:0}
+.data-bank-grid .db-record-body{min-width:0;padding:9px;gap:4px}
+.data-bank-grid .db-record-body>b,.data-bank-grid .db-record-body>small,.data-bank-grid .db-record-body p{overflow-wrap:anywhere}
+.db-actions{flex-wrap:wrap;min-width:0}
+.db-actions select{max-width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font-size:12px}
+.db-actions .btn{max-width:100%;white-space:normal;font-size:12px}
+.hotel-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.hotel-actions .mini{font-size:10px;padding:6px 7px}
 .db-record .photo-credit{display:block;margin-top:4px;font-size:10px}
 .db-record .photo-credit a{color:var(--teal)}
 .photo-credit{display:block;margin:3px auto 0;font-size:8px;line-height:1.2;text-align:center;color:#40575e}
@@ -15,4 +23,4 @@
 .stay-photo>.photo-credit{position:absolute;left:2px;right:2px;bottom:2px;color:#fff;background:#102944bb;padding:2px;border-radius:0 0 5px 5px}
 .stay-photo{position:relative}
 .day-photo>.photo-credit{font-size:7px}
-@media(max-width:640px){.db-country-group{padding:8px}.db-type-group{padding-left:6px}.db-record>img,.db-record>.db-image-empty{width:68px;height:58px}}
+@media(max-width:640px){.db-country-group{padding:8px}.db-type-group{padding-left:6px}.data-bank-grid .db-record{grid-template-columns:68px minmax(0,1fr)}.data-bank-grid .db-record>img,.data-bank-grid .db-record>.db-image-empty{width:68px;min-height:68px;max-height:112px}}
