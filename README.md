@@ -45,8 +45,8 @@ Booking vouchers are a separate workflow from quotations. An agent can start a v
 ## Cloud status
 
 - Pixabay searches use a server route, so the API key stays out of the browser.
-- Saving selected or manually uploaded photos to the cloud requires Vercel Blob storage.
-- Quotes, clients, revisions, Data Bank records, vouchers, and agency settings save in this browser until an agent syncs them. The initial Neon schema and version-checked Save/Load routes are prepared; cloud saving remains inactive until the new TripQuote database is connected.
+- Pixabay results are preview-only; they are never stored automatically. Manually uploaded country photos use a private Neon Object Storage bucket.
+- Quotes, clients, revisions, Data Bank records, vouchers, and agency settings save in this browser until an agent syncs them. The initial Neon schema and version-checked Save/Load routes are prepared; cloud data is saved with the existing manual Save/Load control after the TripQuote database is connected.
 - Settings includes a local data backup export and merge restore for the move to cloud storage.
 - See [`CLOUD_SETUP.md`](CLOUD_SETUP.md) for the current setup and remaining cloud steps.
 
