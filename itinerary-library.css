@@ -1,0 +1,24 @@
+.itinerary-library-dialog{width:min(960px,96vw)}
+.itinerary-library-dialog .nav-dialog-head p{margin:3px 0;color:var(--muted);font-size:12px}
+.plan-editor{padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fbfa}
+.plan-fields{grid-template-columns:1fr 1fr}
+.plan-fields .field.full{grid-column:1/-1}
+.plan-source-head,.plan-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}
+.plan-source-head b{display:block;font-size:13px}
+.plan-source-head small{display:block;color:var(--muted);font-size:11px}
+.plan-source-head input,.plan-library-head input{max-width:260px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.plan-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto}
+.plan-source{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
+.plan-source input{flex:none}
+.plan-source span:nth-child(2){min-width:0;flex:1}
+.plan-source b,.plan-source small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan-source b{font-size:12px}
+.plan-source small,.plan-source-price{font-size:10px;color:var(--muted)}
+.plan-editor-actions{margin-top:12px}
+.plan-library-head{margin-top:18px}
+.plan-library-head h3{margin:0}
+.itinerary-plan-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.itinerary-plan-row>div:first-child{min-width:0}
+.itinerary-plan-row small{display:block;color:var(--muted);font-size:11px}
+.itinerary-plan-row .actions{justify-content:flex-end}
+@media(max-width:680px){.plan-fields,.plan-source-list{grid-template-columns:1fr}.plan-source-head,.plan-library-head{align-items:stretch;flex-direction:column}.plan-source-head input,.plan-library-head input{max-width:none;width:100%}.itinerary-plan-row{align-items:stretch;flex-direction:column}.itinerary-plan-row .actions>*{flex:1}}

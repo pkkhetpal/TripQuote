@@ -1,0 +1,13 @@
+.quote-information-dialog{width:min(800px,96vw)}
+.quote-information-dialog .nav-dialog-head p{margin:3px 0;color:var(--muted);font-size:12px}
+.quote-information-body{display:grid;gap:12px;margin:10px 0 16px}
+.quote-info-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.quote-info-facts>div{display:grid;gap:3px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#f8fbfa;min-width:0}
+.quote-info-facts small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.quote-info-facts b{font-size:12px;overflow-wrap:anywhere}
+.quote-information-body section{padding:11px 13px;border:1px solid var(--line);border-radius:9px}
+.quote-information-body h3{margin:0 0 6px;font-size:13px}
+.quote-information-body p,.quote-information-body ul{margin:4px 0;font-size:12px;color:#4f6570}
+.quote-information-body ul{padding-left:20px}
+.client-manual-entry{grid-template-columns:repeat(3,minmax(0,1fr)) auto auto}
+.client-manual-entry .client-edit-cancel{grid-column:5}

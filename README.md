@@ -44,14 +44,14 @@ Booking vouchers are a separate workflow from quotations. An agent can start a v
 
 ## Cloud status
 
-- Pixabay searches use a server route, so the API key stays out of the browser.
-- Pixabay results are preview-only; they are never stored automatically. Manually uploaded country photos use a private Neon Object Storage bucket.
-- Quotes, clients, revisions, Data Bank records, vouchers, and agency settings save in this browser until an agent syncs them. The initial Neon schema and version-checked Save/Load routes are prepared; cloud data is saved with the existing manual Save/Load control after the TripQuote database is connected.
-- Settings includes a local data backup export and merge restore for the move to cloud storage.
+- Pixabay searches use a server route, so the API key stays out of the browser. Search cards show small previews; selecting a result uses the larger available image only for the current draft, with the contributor and source shown in the PDF. Temporary Pixabay URLs are removed from saved quote and Data Bank records.
+- Pixabay results are never uploaded automatically. Manually downloaded and uploaded country photos can be reused from their country/type/city folders, with optional source and photographer credit. Uploaded country photos use a private Neon Object Storage bucket.
+- Quotes, clients, revisions, reusable itinerary plans, Data Bank records, vouchers, settings, and saved photo references sync automatically to the version-checked Neon workspace. Existing browser records are merged on first sync; concurrent quote edits are retained as revisions, and deleted records use sync tombstones.
+- Settings keeps local backup export and merge restore as recovery tools.
 - See [`CLOUD_SETUP.md`](CLOUD_SETUP.md) for the current setup and remaining cloud steps.
 
 ## Project status
 
-TripQuote remains a prototype until the new Neon project is connected and cloud saving is confirmed. The cloud preview relies on the project's Vercel access protection; do not use an unprotected custom domain for customer data until app-level sign-in is added.
+TripQuote remains a prototype until automatic Neon sync and the complete Preview workflows are verified. The Preview relies on the project's Vercel access protection; do not use an unprotected custom domain for customer data until app-level sign-in is added.
 
 

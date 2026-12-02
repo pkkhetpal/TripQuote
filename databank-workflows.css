@@ -1,0 +1,18 @@
+.db-country-group{margin:12px 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}
+.db-country-group>h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.db-type-group{margin-top:8px;padding-left:10px;border-left:2px solid #d9ece6}
+.db-type-group>h4{margin:8px 0;font-size:12px;color:var(--teal)}
+.db-city-group{margin:6px 0 10px;padding:7px 9px;border:1px solid #e7eeeb;border-radius:8px;background:#fff}
+.db-city-group>summary{cursor:pointer;font-size:12px;font-weight:750;color:#344c53}
+.db-city-group>summary small{font-weight:500;color:var(--muted)}
+.db-city-group .data-bank-grid{margin:9px 0 2px}
+.db-record>img,.db-record>.db-image-empty{width:84px;height:70px;object-fit:cover;flex:none;border-radius:7px}
+.db-record .photo-credit{display:block;margin-top:4px;font-size:10px}
+.db-record .photo-credit a{color:var(--teal)}
+.photo-credit{display:block;margin:3px auto 0;font-size:8px;line-height:1.2;text-align:center;color:#40575e}
+.photo-credit a{color:inherit}
+.cover-page>.photo-credit{position:absolute;top:168mm;left:25mm;right:25mm;color:#fff;text-shadow:0 1px 2px #000}
+.stay-photo>.photo-credit{position:absolute;left:2px;right:2px;bottom:2px;color:#fff;background:#102944bb;padding:2px;border-radius:0 0 5px 5px}
+.stay-photo{position:relative}
+.day-photo>.photo-credit{font-size:7px}
+@media(max-width:640px){.db-country-group{padding:8px}.db-type-group{padding-left:6px}.db-record>img,.db-record>.db-image-empty{width:68px;height:58px}}

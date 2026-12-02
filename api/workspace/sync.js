@@ -4,11 +4,13 @@ const WORKSPACE_ID = "prime-holidays";
 const MAX_STATE_BYTES = 3 * 1024 * 1024;
 const EMPTY_STATE = {
   tripquoteDataBank: [],
+  tripquoteItineraryPlans: [],
   tripquoteQuoteVersions: {},
   tripquoteQuotes: [],
   tripquoteClients: [],
   tripquoteVouchers: [],
   tripquoteSettings: {},
+  tripquoteSyncMeta: { updatedAt: {}, tombstones: {} },
 };
 
 function rejectCrossOrigin(request) {
@@ -66,10 +68,10 @@ export async function PUT(request) {
 
   const allowedKeys = new Set(Object.keys(EMPTY_STATE));
   if (Object.keys(state).some((key) => !allowedKeys.has(key))) return responseError("Workspace contains an unsupported data section.", 400);
-  for (const key of ["tripquoteDataBank", "tripquoteQuotes", "tripquoteClients", "tripquoteVouchers"]) {
+  for (const key of ["tripquoteDataBank", "tripquoteItineraryPlans", "tripquoteQuotes", "tripquoteClients", "tripquoteVouchers"]) {
     if (state[key] !== undefined && !Array.isArray(state[key])) return responseError("Workspace records are invalid.", 400);
   }
-  for (const key of ["tripquoteQuoteVersions", "tripquoteSettings"]) {
+  for (const key of ["tripquoteQuoteVersions", "tripquoteSettings", "tripquoteSyncMeta"]) {
     if (state[key] !== undefined && (!state[key] || typeof state[key] !== "object" || Array.isArray(state[key]))) {
       return responseError("Workspace settings are invalid.", 400);
     }

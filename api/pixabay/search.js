@@ -40,6 +40,7 @@ export async function GET(request) {
       pageURL: hit.pageURL,
       previewURL: hit.previewURL,
       webformatURL: hit.webformatURL,
+      largeImageURL: hit.largeImageURL,
       user: hit.user,
       tags: hit.tags,
       width: hit.webformatWidth,
