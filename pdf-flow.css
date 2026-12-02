@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap');
-@page{size:A4;margin:0}
+@page{size:A4;margin:14mm}
 #paper{
   --navy:#14284B;--brown:#A0784A;--cream:#F7F2EA;--ink:#2B2F38;--mute:#6B7280;--line:#E4DCCF;--m:14mm;
   width:100%;max-width:none;margin:0 auto;padding:0;background:transparent;box-shadow:none;
@@ -81,11 +81,13 @@
 #modal{padding:22px 12px}
 @media screen{#paper .page{box-shadow:0 8px 30px #0002}}
 @media print{
-  html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+  /* Safari's native print header/footer uses the page margins. Fit each
+     designed sheet inside the remaining A4 content area: 182 x 269 mm. */
+  html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
   body>*{display:none!important}
-  body>#modal{display:block!important;position:static!important;inset:auto!important;width:210mm!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
+  body>#modal{display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
   #modal .modalbar,#modal .share-help,#modal .print-hide,.shell,.nav-modal,.toast,.voucher-toolbar{display:none!important}
-  #modal>#paper{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
-  #paper .page{display:block!important;width:210mm!important;height:297mm!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important}
+  #modal>#paper{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+  #paper .page{display:block!important;width:100%!important;height:269mm!important;min-height:269mm!important;margin:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
   #paper .page:last-child{break-after:auto!important;page-break-after:auto!important}
 }
