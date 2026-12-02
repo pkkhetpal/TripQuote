@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Prime Holidays travel quotation workspace",
   "dependencies": {
-    "@vercel/blob": "2.9.0",
+    "@aws-sdk/client-s3": "^3.850.0",
+    "@aws-sdk/s3-request-presigner": "^3.850.0",
     "@neondatabase/serverless": "1.2.2"
   }
 }
