@@ -37,16 +37,16 @@
 #paper .quote-page:last-child { break-after: auto; page-break-after: auto; }
 #paper .page-content { width: 100%; height: 261mm; overflow: visible; }
 #paper .brand-logo { display: block; width: 45mm; max-width: 48%; height: auto; max-height: 17mm; object-fit: contain; object-position: left center; }
-#paper .page-header { display: flex; justify-content: space-between; align-items: center; gap: 8mm; min-height: 17mm; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 1px solid var(--line); }
+#paper .page-header { display: flex; justify-content: space-between; align-items: center; gap: 8mm; min-height: 17mm; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 2px solid var(--brown); }
 #paper .page-reference { display: grid; gap: 1mm; text-align: right; color: var(--mute); font-size: 7pt; overflow-wrap: anywhere; }
 #paper .page-reference span { color: var(--brown); letter-spacing: .18em; text-transform: uppercase; }
 #paper .page-reference b { color: var(--navy); font: 700 10pt Georgia, serif; }
 #paper .page-kicker { margin: 0 0 1.5mm; color: var(--brown); font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-#paper h2 { margin: 0 0 5mm; color: var(--navy); font: 700 20pt/1.15 Georgia, serif; overflow-wrap: anywhere; }
+#paper h2 { margin: 0 0 5mm; padding-left: 3mm; border-left: 1mm solid var(--coral); color: var(--navy); font: 700 20pt/1.15 Georgia, serif; overflow-wrap: anywhere; }
 #paper h3 { margin: 0; color: var(--navy); font: 700 11.5pt/1.25 Georgia, serif; overflow-wrap: anywhere; }
 #paper .page-body { display: flex; flex-direction: column; gap: 4mm; min-width: 0; }
 #paper .flow-block { min-width: 0; break-inside: avoid; page-break-inside: avoid; }
-#paper .page-footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; min-height: 5mm; padding-top: 2mm; border-top: 1px solid var(--line); color: var(--mute); font-size: 6.8pt; line-height: 1.2; }
+#paper .page-footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; min-height: 5mm; padding-top: 2mm; border-top: 1px solid var(--brown); color: var(--mute); font-size: 6.8pt; line-height: 1.2; }
 #paper .page-footer span { min-width: 0; overflow-wrap: anywhere; }
 #paper .page-footer span:last-child { text-align: right; white-space: nowrap; }
 
@@ -80,7 +80,7 @@
 #paper .stay-summary > div { min-width: 0; padding: 3mm; border-radius: 2.5mm; background: var(--cream); }
 #paper .stay-summary b { display: block; margin-bottom: 1mm; color: var(--brown); font-size: 6pt; letter-spacing: .12em; }
 #paper .stay-summary span { display: block; color: var(--ink); font-size: 7.6pt; line-height: 1.35; overflow-wrap: anywhere; }
-#paper .stay-card { display: grid; grid-template-columns: 39mm minmax(0, 1fr) 36mm; gap: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 3mm; background: #fff; }
+#paper .stay-card { display: grid; grid-template-columns: 39mm minmax(0, 1fr) 36mm; gap: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 2mm; background: #fff; }
 #paper .stay-card.no-photo { grid-template-columns: minmax(0, 1fr) 36mm; }
 #paper .stay-photo { position: relative; min-height: 40mm; overflow: hidden; background: #e5f4f0; }
 #paper .stay-photo-media { display: block; width: 100%; height: 100%; min-height: 40mm; object-fit: cover; object-position: center; }
@@ -121,7 +121,7 @@
 
 /* Package details */
 #paper .detail-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 5mm; }
-#paper .detail-box { min-width: 0; padding: 4mm; border-radius: 3mm; background: var(--cream); }
+#paper .detail-box { min-width: 0; padding: 4mm; border-radius: 2mm; background: var(--cream); }
 #paper .detail-box.exclusion-box { border: 1px solid var(--line); background: #fff; }
 #paper .detail-box h3 { margin-bottom: 2.5mm; font-size: 11.5pt; }
 #paper .detail-list { margin: 0; padding: 0; list-style: none; }
