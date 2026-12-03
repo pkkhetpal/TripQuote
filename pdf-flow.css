@@ -3,12 +3,12 @@
 @page { size: A4; margin: 0; }
 
 #paper {
-  --navy: #14284b;
-  --brown: #a0784a;
-  --cream: #f7f2ea;
-  --ink: #2b2f38;
-  --mute: #6b7280;
-  --line: #e4dccf;
+  --navy: #102944;
+  --brown: #087f78;
+  --cream: #e5f4f0;
+  --ink: #102944;
+  --mute: #71828b;
+  --line: #dfe6e4;
   width: 210mm;
   max-width: none;
   margin: 0 auto;
@@ -41,8 +41,8 @@
 #paper .page-reference span { color: var(--brown); letter-spacing: .18em; text-transform: uppercase; }
 #paper .page-reference b { color: var(--navy); font: 700 10pt Georgia, serif; }
 #paper .page-kicker { margin: 0 0 1.5mm; color: var(--brown); font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-#paper h2 { margin: 0 0 5mm; color: var(--navy); font: 700 20pt/1.15 'Playfair Display', Georgia, serif; overflow-wrap: anywhere; }
-#paper h3 { margin: 0; color: var(--navy); font: 700 11.5pt/1.25 'Playfair Display', Georgia, serif; overflow-wrap: anywhere; }
+#paper h2 { margin: 0 0 5mm; color: var(--navy); font: 700 20pt/1.15 Georgia, serif; overflow-wrap: anywhere; }
+#paper h3 { margin: 0; color: var(--navy); font: 700 11.5pt/1.25 Georgia, serif; overflow-wrap: anywhere; }
 #paper .page-body { display: flex; flex-direction: column; gap: 4mm; min-width: 0; }
 #paper .flow-block { min-width: 0; break-inside: avoid; page-break-inside: avoid; }
 #paper .page-footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; min-height: 5mm; padding-top: 2mm; border-top: 1px solid var(--line); color: var(--mute); font-size: 6.8pt; line-height: 1.2; }
@@ -60,18 +60,18 @@
 #paper .cover-image-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 #paper .cover-image .photo-credit { position: absolute; right: 3mm; bottom: 2mm; padding: 1mm 2mm; border-radius: 1mm; background: #14284bb8; color: #fff; font-size: 6pt; }
 #paper .cover-image .photo-credit a { color: inherit; }
-#paper .cover-art { position: absolute; top: 52mm; left: 43mm; right: 43mm; height: 82mm; border: 1mm solid #fff; border-radius: 60mm 60mm 1mm 1mm; background: linear-gradient(145deg, #d8cbb7, #9e8769); opacity: .72; }
+#paper .cover-art { position: absolute; top: 52mm; left: 43mm; right: 43mm; height: 82mm; border: 1mm solid #fff; border-radius: 60mm 60mm 1mm 1mm; background: linear-gradient(145deg, #b7dcd4, #6caaa0); opacity: .72; }
 #paper .cover-title { position: absolute; top: 174mm; left: 14mm; right: 14mm; text-align: center; }
 #paper .no-destination-photo .cover-title { top: 112mm; }
-#paper .cover-script { color: var(--brown); font: italic 21pt/1.1 'Playfair Display', Georgia, serif; }
-#paper .cover-title h1 { margin: 1mm 0 2mm; color: var(--navy); font: 700 31pt/1.12 'Playfair Display', Georgia, serif; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
-#paper .cover-subtitle { color: #5f6470; font: italic 10pt/1.35 'Playfair Display', Georgia, serif; }
+#paper .cover-script { color: var(--brown); font: italic 21pt/1.1 Georgia, serif; }
+#paper .cover-title h1 { margin: 1mm 0 2mm; color: var(--navy); font: 700 31pt/1.12 Georgia, serif; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+#paper .cover-subtitle { color: #5f6470; font: italic 10pt/1.35 Georgia, serif; }
 #paper .cover-recipient { margin-top: 4mm; color: var(--brown); font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; }
 #paper .cover-recipient b { display: block; margin-top: 1mm; color: var(--navy); font: 700 11pt/1.3 Inter, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
 #paper .cover-route { margin-top: 2mm; color: var(--mute); font-size: 7.5pt; }
 #paper .cover-meta { position: absolute; left: 14mm; right: 14mm; bottom: 14mm; display: grid; grid-template-columns: 1.05fr .8fr 1.45fr .85fr; gap: 3mm; padding: 4mm 5mm; border-radius: 3mm; background: var(--navy); color: #fff; }
 #paper .cover-meta > div { min-width: 0; }
-#paper .cover-meta b { display: block; margin-bottom: 1mm; color: #d9bf99; font-size: 6pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#paper .cover-meta b { display: block; margin-bottom: 1mm; color: #b7dcd4; font-size: 6pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 #paper .cover-meta span { display: block; color: #fff; font-size: 8pt; line-height: 1.3; overflow-wrap: anywhere; }
 
 /* Stay cards and price summary */
@@ -81,7 +81,7 @@
 #paper .stay-summary span { display: block; color: var(--ink); font-size: 7.6pt; line-height: 1.35; overflow-wrap: anywhere; }
 #paper .stay-card { display: grid; grid-template-columns: 39mm minmax(0, 1fr) 36mm; gap: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 3mm; background: #fff; }
 #paper .stay-card.no-photo { grid-template-columns: minmax(0, 1fr) 36mm; }
-#paper .stay-photo { position: relative; min-height: 40mm; overflow: hidden; background: #eee8df; }
+#paper .stay-photo { position: relative; min-height: 40mm; overflow: hidden; background: #e5f4f0; }
 #paper .stay-photo-media { display: block; width: 100%; height: 100%; min-height: 40mm; object-fit: cover; object-position: center; }
 #paper .stay-copy { min-width: 0; padding: 3.5mm 4mm; }
 #paper .stay-label { display: inline-block; margin-bottom: 1.5mm; color: var(--brown); font-size: 6.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -92,29 +92,29 @@
 #paper .stay-features li::before { content: '✓ '; color: var(--brown); }
 #paper .stay-price { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; padding: 3mm 2mm; background: var(--cream); text-align: center; }
 #paper .stay-price small { color: var(--mute); font-size: 6.2pt; }
-#paper .stay-price strong { margin: 1.5mm 0; color: var(--navy); font: 700 14pt/1.15 'Playfair Display', Georgia, serif; overflow-wrap: anywhere; }
+#paper .stay-price strong { margin: 1.5mm 0; color: var(--navy); font: 700 14pt/1.15 Georgia, serif; overflow-wrap: anywhere; }
 #paper .photo-credit { display: block; margin-top: 1mm; color: var(--mute); font-size: 5.8pt; line-height: 1.2; overflow-wrap: anywhere; }
 #paper .photo-credit a { color: var(--brown); text-decoration: none; }
 #paper .stay-photo .photo-credit { position: absolute; left: 1.5mm; right: 1.5mm; bottom: 1.5mm; padding: .8mm 1mm; background: #fffE; }
 #paper .price-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2mm; }
 #paper .price-total, #paper .price-per-person > div { min-width: 0; padding: 4mm; border-radius: 2.5mm; background: var(--cream); }
 #paper .price-total span, #paper .price-per-person b { display: block; color: var(--brown); font-size: 6.5pt; letter-spacing: .1em; }
-#paper .price-total strong { display: block; margin-top: 1mm; color: var(--navy); font: 700 19pt/1.2 'Playfair Display', Georgia, serif; overflow-wrap: anywhere; }
+#paper .price-total strong { display: block; margin-top: 1mm; color: var(--navy); font: 700 19pt/1.2 Georgia, serif; overflow-wrap: anywhere; }
 #paper .price-per-person { display: grid; gap: 2mm; }
 #paper .price-per-person > div { display: flex; align-items: center; justify-content: space-between; gap: 3mm; }
-#paper .price-per-person strong { color: var(--navy); font: 700 11pt 'Playfair Display', Georgia, serif; overflow-wrap: anywhere; }
+#paper .price-per-person strong { color: var(--navy); font: 700 11pt Georgia, serif; overflow-wrap: anywhere; }
 #paper .empty-message { padding: 7mm; border: 1px dashed var(--line); border-radius: 3mm; color: var(--mute); }
 
 /* Itinerary */
 #paper .itinerary-card { display: grid; grid-template-columns: 15mm minmax(0, 1fr) 34mm; gap: 4mm; align-items: start; padding: 1mm 0 4mm; border-bottom: 1px solid var(--line); }
 #paper .itinerary-card.no-photo { grid-template-columns: 15mm minmax(0, 1fr); }
 #paper .day-number { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 14mm; height: 14mm; border-radius: 50%; background: var(--navy); color: #fff; font-size: 5.5pt; letter-spacing: .1em; }
-#paper .day-number strong { display: block; color: #fff; font: 700 12pt 'Playfair Display', Georgia, serif; }
+#paper .day-number strong { display: block; color: #fff; font: 700 12pt Georgia, serif; }
 #paper .day-copy { min-width: 0; }
 #paper .day-copy h3 { margin: 0 0 1.5mm; font-size: 11.5pt; }
 #paper .day-copy p { margin: 0 0 1.5mm; color: var(--mute); font-size: 8.3pt; line-height: 1.4; overflow-wrap: anywhere; }
 #paper .day-copy small { display: block; margin-top: 2mm; color: var(--brown); font-size: 7.5pt; }
-#paper .day-photo { position: relative; min-height: 22mm; overflow: hidden; border-radius: 10mm 10mm 1.5mm 1.5mm; background: #eee8df; }
+#paper .day-photo { position: relative; min-height: 22mm; overflow: hidden; border-radius: 10mm 10mm 1.5mm 1.5mm; background: #e5f4f0; }
 #paper .day-photo-media { display: block; width: 100%; height: 24mm; object-fit: cover; object-position: center; }
 #paper .day-photo .photo-credit { padding: .5mm 1mm; background: #fffE; }
 
@@ -128,7 +128,7 @@
 #paper .detail-list li::before { position: absolute; left: 0; color: var(--brown); content: '✓'; font-weight: 700; }
 #paper .exclusion-box .detail-list li::before { color: #9b3b3b; content: '✕'; }
 #paper .detail-text-section { margin-top: 2mm; }
-#paper .detail-heading { margin: 0 0 2mm; padding-left: 3mm; border-left: 1mm solid var(--brown); color: var(--navy); font: 700 11.5pt 'Playfair Display', Georgia, serif; }
+#paper .detail-heading { margin: 0 0 2mm; padding-left: 3mm; border-left: 1mm solid var(--brown); color: var(--navy); font: 700 11.5pt Georgia, serif; }
 #paper .detail-paragraph, #paper .detail-list-row { margin: 0 0 1.5mm; color: #454b57; font-size: 8.2pt; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
 #paper .detail-list-row { padding-left: 4mm; }
 #paper .detail-list-row::first-letter { color: var(--brown); font-weight: 700; }
@@ -136,7 +136,7 @@
 #paper .signature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin: 0 0 5mm; }
 #paper .signature-row div { padding-top: 2mm; border-top: 1px solid var(--ink); color: var(--mute); font-size: 7.5pt; }
 #paper .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding: 5mm 6mm; border-radius: 3mm; background: var(--navy); color: #fff; }
-#paper .contact-script { color: #d9bf99; font: italic 19pt/1.1 'Playfair Display', Georgia, serif; }
+#paper .contact-script { color: #b7dcd4; font: italic 19pt/1.1 Georgia, serif; }
 #paper .contact-consultant { margin-top: 1.5mm; font-size: 8pt; }
 #paper .contact-details { max-width: 48%; text-align: right; font-size: 7.5pt; line-height: 1.6; overflow-wrap: anywhere; }
 
