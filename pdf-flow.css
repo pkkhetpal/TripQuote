@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @page { size: A4; margin: 0; }
 
@@ -9,6 +9,7 @@
   --ink: #102944;
   --mute: #71828b;
   --line: #dfe6e4;
+  --coral: #e6775d;
   width: 210mm;
   max-width: none;
   margin: 0 auto;
@@ -50,21 +51,21 @@
 #paper .page-footer span:last-child { text-align: right; white-space: nowrap; }
 
 /* Cover */
-#paper .cover-page { padding: 0; background: var(--cream); }
+#paper .cover-page { padding: 0; background: #f7f7f3; }
 #paper .cover-top { position: absolute; top: 14mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
 #paper .cover-top .brand-logo { width: 54mm; max-width: 48%; max-height: 19mm; }
 #paper .cover-reference { display: grid; gap: 1mm; text-align: right; color: var(--navy); font-size: 8pt; }
 #paper .cover-reference span { color: var(--brown); font-size: 6.5pt; letter-spacing: .2em; }
 #paper .cover-reference b { overflow-wrap: anywhere; }
-#paper .cover-image { position: absolute; top: 42mm; left: 19mm; right: 19mm; height: 122mm; overflow: hidden; border: 1.5mm solid white; border-radius: 75mm 75mm 2mm 2mm; box-shadow: 0 0 0 .4mm var(--brown); background: #d9d0c3; }
+#paper .cover-image { position: absolute; top: 42mm; left: 19mm; right: 19mm; height: 122mm; overflow: hidden; border: 1.5mm solid white; border-radius: 3mm; box-shadow: 0 0 0 .4mm var(--line); background: #d9d0c3; }
 #paper .cover-image-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 #paper .cover-image .photo-credit { position: absolute; right: 3mm; bottom: 2mm; padding: 1mm 2mm; border-radius: 1mm; background: #14284bb8; color: #fff; font-size: 6pt; }
 #paper .cover-image .photo-credit a { color: inherit; }
-#paper .cover-art { position: absolute; top: 52mm; left: 43mm; right: 43mm; height: 82mm; border: 1mm solid #fff; border-radius: 60mm 60mm 1mm 1mm; background: linear-gradient(145deg, #b7dcd4, #6caaa0); opacity: .72; }
+#paper .cover-art { position: absolute; top: 52mm; left: 43mm; right: 43mm; height: 82mm; border: 1mm solid #fff; border-radius: 3mm; background: linear-gradient(145deg, #b7dcd4, #6caaa0); opacity: .35; }
 #paper .cover-title { position: absolute; top: 174mm; left: 14mm; right: 14mm; text-align: center; }
 #paper .no-destination-photo .cover-title { top: 112mm; }
 #paper .cover-script { color: var(--brown); font: italic 21pt/1.1 Georgia, serif; }
-#paper .cover-title h1 { margin: 1mm 0 2mm; color: var(--navy); font: 700 31pt/1.12 Georgia, serif; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+#paper .cover-title h1 { margin: 1mm 0 2mm; color: var(--navy); font: 700 31pt/1.12 Georgia, serif; letter-spacing: .02em; text-transform: none; overflow-wrap: anywhere; }
 #paper .cover-subtitle { color: #5f6470; font: italic 10pt/1.35 Georgia, serif; }
 #paper .cover-recipient { margin-top: 4mm; color: var(--brown); font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; }
 #paper .cover-recipient b { display: block; margin-top: 1mm; color: var(--navy); font: 700 11pt/1.3 Inter, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
@@ -128,14 +129,14 @@
 #paper .detail-list li::before { position: absolute; left: 0; color: var(--brown); content: '✓'; font-weight: 700; }
 #paper .exclusion-box .detail-list li::before { color: #9b3b3b; content: '✕'; }
 #paper .detail-text-section { margin-top: 2mm; }
-#paper .detail-heading { margin: 0 0 2mm; padding-left: 3mm; border-left: 1mm solid var(--brown); color: var(--navy); font: 700 11.5pt Georgia, serif; }
+#paper .detail-heading { margin: 0 0 2mm; padding-left: 3mm; border-left: 1mm solid var(--coral); color: var(--navy); font: 700 11.5pt Georgia, serif; }
 #paper .detail-paragraph, #paper .detail-list-row { margin: 0 0 1.5mm; color: #454b57; font-size: 8.2pt; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
 #paper .detail-list-row { padding-left: 4mm; }
 #paper .detail-list-row::first-letter { color: var(--brown); font-weight: 700; }
 #paper .closing-block { margin-top: 5mm; }
 #paper .signature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin: 0 0 5mm; }
 #paper .signature-row div { padding-top: 2mm; border-top: 1px solid var(--ink); color: var(--mute); font-size: 7.5pt; }
-#paper .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding: 5mm 6mm; border-radius: 3mm; background: var(--navy); color: #fff; }
+#paper .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding: 5mm 6mm; border-radius: 2mm; background: var(--navy); color: #fff; }
 #paper .contact-script { color: #b7dcd4; font: italic 19pt/1.1 Georgia, serif; }
 #paper .contact-consultant { margin-top: 1.5mm; font-size: 8pt; }
 #paper .contact-details { max-width: 48%; text-align: right; font-size: 7.5pt; line-height: 1.6; overflow-wrap: anywhere; }
