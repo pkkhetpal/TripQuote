@@ -123,3 +123,13 @@
   .modalbar,.share-help,.shell,.nav-modal,.toast{display:none!important}
 }
 
+/* Keep longer traveller counts readable within the reference cover strip. */
+.cover-meta { grid-template-columns: 1.25fr .85fr 1.95fr .95fr; gap: 3mm; }
+.cover-meta > div { min-width: 0; }
+.cover-meta b { line-height: 1.25; }
+.cover-meta span { display: block; font-size: 8.5pt; line-height: 1.35; }
+@media screen and (max-width: 600px) {
+  .cover-meta { grid-template-columns: 1fr 1fr; row-gap: 3mm; }
+  .cover-meta > div:nth-child(3) { grid-column: 1 / -1; }
+}
+
